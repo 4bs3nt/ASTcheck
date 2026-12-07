@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ t("upload_title") }}</h1>
+  <p class="hero-sub">{{ t("tagline") }}</p>
+</section>
+
+<div class="upload-grid">
+  <section class="panel-block">
+    <div id="dropzone" class="dropzone" tabindex="0">
+      <div class="drop-icon" aria-hidden="true">⇪</div>
+      <div class="drop-title">{{ t("drop_title") }}</div>
+      <div class="drop-sub">{{ t("drop_subtitle") }}</div>
+      <div class="drop-actions">
+        <button type="button" class="btn btn-secondary" id="pick-files">{{ t("pick_files") }}</button>
+        <button type="button" class="btn btn-secondary" id="pick-folder">{{ t("pick_folder") }}</button>
+      </div>
+      <input type="file" id="file-input" multiple accept=".py,.zip" hidden>
+      <input type="file" id="dir-input" webkitdirectory multiple hidden>
+    </div>
+
+    <div class="file-block">
+      <div class="block-head">
+        <h2>{{ t("selected_files") }} <span class="count" id="files-count">0</span></h2>
+        <button type="button" class="link-btn" id="clear-files">{{ t("clear_button") }}</button>
+      </div>
+      <ul class="file-list" id="files-list">
+        <li class="muted">{{ t("no_files") }}</li>
+      </ul>
+    </div>
+
+    <details class="refs-box">
+      <summary>{{ t("refs_title") }}</summary>
+      <p class="hint">{{ t("refs_hint") }}</p>
+      <div class="refs-actions">
+        <button type="button" class="btn btn-secondary btn-small" id="pick-refs">{{ t("pick_files") }}</button>
+        <input type="file" id="refs-input" multiple accept=".py,.zip" hidden>
+      </div>
+      <ul class="file-list" id="refs-list">
+        <li class="muted">{{ t("no_files") }}</li>
+      </ul>
+    </details>
+  </section>
+
+  <aside class="panel-block params-block">
+    <h2>{{ t("params_title") }}</h2>
+    <div class="field">
+      <label for="param-k">{{ t("params_k") }}</label>
+      <input type="number" id="param-k" min="1" max="100" step="1" value="3">
+    </div>
+    <div class="field">
+      <label for="param-threshold">{{ t("params_threshold") }}</label>
+      <input type="number" id="param-threshold" min="0" max="1" step="0.05" value="0.70">
+    </div>
+    <label class="check">
+      <input type="checkbox" id="param-weights" checked>
+      <span>{{ t("params_weights") }}</span>
+    </label>
+
+    <details class="advanced">
+      <summary>{{ t("advanced") }}</summary>
+      <div class="field">
+        <label for="param-delta">{{ t("params_delta") }}</label>
+        <input type="number" id="param-delta" min="0" max="1" step="0.05" value="0.15">
+      </div>
+      <div class="field">
+        <label for="param-min-nodes">{{ t("params_min_nodes") }}</label>
+        <input type="number" id="param-min-nodes" min="1" max="500" step="1" value="15">
+      </div>
+      <div class="field">
+        <label for="param-text-top">{{ t("params_text_top") }}</label>
+        <input type="number" id="param-text-top" min="0" max="2000" step="10" value="300">
+      </div>
+    </details>
+
+    <p class="hint">{{ t("upload_help") }}</p>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="analyze-btn">{{ t("analyze_button") }}</button>
+    </div>
+    <div id="error-box" class="error-box" hidden></div>
+    <div id="status" class="status" hidden><span class="spinner"></span><span id="status-text"></span></div>
+  </aside>
+</div>
+
+<script>
+  window.__ASTCHECK__ = {
+    page: "upload",
+    messages: {{ messages_json | safe }},
+    urls: { analyze: "/api/analyze" }
+  };
+</script>
+{% endblock %}

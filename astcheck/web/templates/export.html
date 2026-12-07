@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="generator" content="ASTCheck">
+  <title>{{ t("results_title") }} — {{ t("app_short") }}</title>
+  <style>
+{{ css | safe }}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">
+      <span class="brand-mark">A</span>
+      <span>{{ t("app_short") }}</span>
+    </span>
+    <span class="tagline">{{ t("tagline") }}</span>
+  </header>
+
+  <main class="page">
+    <div id="report-root">
+      <div class="results-head">
+        <div>
+          <h1>{{ t("results_title") }}</h1>
+          <p class="meta">
+            {{ t("created_at") }}: {{ report.created_at }} ·
+            {{ t("k_short") }}={{ report.params.k }} ·
+            {{ t("threshold_short") }}={{ "%.2f"|format(report.params.threshold) }} ·
+            {% if report.params.use_weights %}{{ t("weights_on") }}{% else %}{{ t("weights_off") }}{% endif %}
+            · {{ t("references_short") }}: {{ report.references|length }}
+          </p>
+        </div>
+        <div class="export-actions">
+          <span class="hint">{{ t("standalone_hint") }}</span>
+        </div>
+      </div>
+
+      <div id="summary-cards" class="summary-grid"></div>
+      <div id="banners" class="banners"></div>
+
+      <nav class="tabs" id="report-tabs" aria-label="{{ t("report_sections_aria") }}">
+        <button type="button" class="tab active" data-tab="pairs">{{ t("tab_pairs") }}</button>
+        <button type="button" class="tab" data-tab="clusters">{{ t("tab_clusters") }}</button>
+        <button type="button" class="tab" data-tab="files">{{ t("tab_files") }}</button>
+      </nav>
+
+      <section class="panel active" id="panel-pairs" data-panel="pairs">
+        <div class="panel-toolbar">
+          <span class="hint">{{ t("sort_hint") }}</span>
+          <span class="hint" id="pairs-shown"></span>
+        </div>
+        <div id="pairs-root"></div>
+      </section>
+
+      <section class="panel" id="panel-clusters" data-panel="clusters">
+        <div id="clusters-root"></div>
+      </section>
+
+      <section class="panel" id="panel-files" data-panel="files">
+        <div id="files-root"></div>
+      </section>
+    </div>
+
+    <div id="diff-root" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <span>{{ t("footer_disclaimer") }}</span>
+    <span>{{ t("standalone_footer") }}</span>
+  </footer>
+
+  <script>
+    window.__ASTCHECK__ = {{ payload_json | safe }};
+  </script>
+  <script>
+{{ app_js | safe }}
+  </script>
+</body>
+</html>

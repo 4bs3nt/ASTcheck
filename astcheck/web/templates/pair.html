@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="pair-head">
+  <div>
+    <a class="back-link" href="/run/{{ report.run_id }}">{{ t("pair_back") }}</a>
+    <h1>{{ pair.a }} <span class="pair-vs">↔</span> {{ pair.b }}</h1>
+  </div>
+  <div class="export-actions">
+    <a class="btn btn-secondary btn-small" href="/run/{{ report.run_id }}/export.json">{{ t("export_json") }}</a>
+    <a class="btn btn-secondary btn-small" href="/run/{{ report.run_id }}/export.html">{{ t("export_html") }}</a>
+  </div>
+</div>
+
+<div id="pair-root"></div>
+
+<script>
+  window.__ASTCHECK__ = {{ payload_json | safe }};
+</script>
+{% endblock %}
